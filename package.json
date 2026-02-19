@@ -1,0 +1,35 @@
+{
+  "name": "cold-room-essentials-kit",
+  "version": "1.0.0",
+  "description": "Minimum viable cold-chain instrumentation for rural hubs — sensors, rules, alerts, evidence.",
+  "private": true,
+  "scripts": {
+    "server": "node server/index.js",
+    "server:dev": "nodemon server/index.js",
+    "worker": "node server/workers/rulesWorker.js",
+    "worker:dev": "nodemon server/workers/rulesWorker.js",
+    "client": "cd client && npm start",
+    "install:all": "npm install && cd client && npm install",
+    "dev": "concurrently \"npm run server:dev\" \"npm run worker:dev\" \"npm run client\"",
+    "seed": "node server/scripts/seed.js",
+    "simulate": "node server/scripts/gatewaySimulator.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "bull": "^4.12.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.6.0",
+    "morgan": "^1.10.0",
+    "socket.io": "^4.7.5",
+    "uuid": "^10.0.0",
+    "winston": "^3.14.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "nodemon": "^3.1.4"
+  }
+}
